@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{s as t}from"./motion-vendor-kmz6RLWp.js";import{y as n}from"./three-vendor-Cmmd_4aK.js";var e=r(t(),1);function i(){let r=e.useMemo(()=>new n,[]);return e.useEffect(()=>(r.connect(document),()=>{r.dispose()}),[r]),r}export{i as t};
