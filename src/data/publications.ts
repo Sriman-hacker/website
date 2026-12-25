@@ -224,8 +224,8 @@ export const ALL_PUBLICATIONS: ResearchRecord[] = [
 ];
 
 export const OUTPUT_TALLY = [
-  { id: 'presented', count: 21, label: 'Research papers presented (detailed records)' },
-  { id: 'proceedings', count: 5, label: 'Conference proceedings (ISBN)' },
-  { id: 'chapters', count: 4, label: 'Edited book chapters (ISBN)' },
-  { id: 'journals', count: 2, label: 'Journal articles (1 National, 1 Scopus indexed)' },
+  { id: 'presented', count: 21, plus: true, label: 'Research papers presented (detailed records)' },
+  { id: 'proceedings', count: 5, plus: true, label: 'Conference proceedings (ISBN)' },
+  { id: 'chapters', count: 4, plus: true, label: 'Edited book chapters (ISBN)' },
+  { id: 'journals', count: 2, plus: true, label: 'Journal articles (1 National, 1 Scopus indexed)' },
 ];

@@ -15,13 +15,15 @@ function OutputTally() {
   useGSAP(
     () => {
       if (prefersReducedMotion || !ref.current) return;
-      gsap.utils.toArray<HTMLElement>('.output__row').forEach((row) => {
+      gsap.utils.toArray<HTMLElement>('.output__row').forEach((row, rowIdx) => {
         gsap.from(row.querySelectorAll('.output__marks i'), {
           scaleY: 0,
           opacity: 0,
-          stagger: 0.025,
-          duration: 0.65,
-          scrollTrigger: { trigger: row, start: 'top 88%' },
+          stagger: 0.022,
+          duration: 0.7,
+          delay: rowIdx * 0.06,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: row, start: 'top 88%', once: true },
         });
       });
     },
@@ -31,13 +33,16 @@ function OutputTally() {
   return (
     <figure ref={ref} className="output">
       <figcaption>One mark for every verified record</figcaption>
-      {OUTPUT_TALLY.map((row) => (
+      {OUTPUT_TALLY.map((row, idx) => (
         <div key={row.id} className="output__row">
           <strong>
-            <CountUp value={row.count} />
+            <CountUp value={row.count} plus={row.plus} delay={idx * 0.08} />
           </strong>
           <span className="output__label">{row.label}</span>
-          <span className="output__marks" aria-hidden="true">
+          <span
+            className={`output__marks ${row.plus ? 'is-open' : ''}`}
+            aria-hidden="true"
+          >
             {Array.from({ length: row.count }, (_, i) => (
               <i key={i} />
             ))}

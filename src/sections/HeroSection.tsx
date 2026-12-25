@@ -84,7 +84,7 @@ export function HeroSection({ play }: { play: boolean }) {
   useGSAP(
     () => {
       if (!play || !ref.current) return;
-      const activateHalo = () => setDustState({ shape: 'halo', opacity: 0.8, duration: 1.6, front: false });
+      const activateHalo = () => setDustState({ shape: 'halo', opacity: 0.8, duration: 2 });
       activateHalo();
       ScrollTrigger.create({
         trigger: ref.current,
@@ -97,12 +97,19 @@ export function HeroSection({ play }: { play: boolean }) {
 
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
-        .from('.hero__beam', { opacity: 0, scale: 0.6, duration: 1.4 }, 0)
-        .from('.hero__bars i', { scaleY: 0, stagger: 0.07, duration: 1.1, ease: 'back.out(1.25)' }, 0.1)
-        .from('.hero__h .chars__c i', { yPercent: 108, rotate: 6, stagger: 0.032, duration: 1.0 }, 0.08)
-        .from('.hero__fade', { y: 20, opacity: 0, stagger: 0.06, duration: 0.85 }, 0.18)
-        .from('.orbits', { opacity: 0, scale: 0.84, transformOrigin: '50% 50%', duration: 1.4 }, 0.2)
-        .from('.hero__sym', { opacity: 0, scale: 0, stagger: 0.05, duration: 0.9 }, 0.35);
+        .fromTo(
+          '.hero__portrait',
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: 'inset(-10% -10% 0% -10%)', duration: 1.9, ease: 'expo.inOut' },
+          0
+        )
+        .from('.hero__portrait img', { scale: 1.16, duration: 2.4 }, 0.3)
+        .from('.hero__beam', { opacity: 0, scale: 0.6, duration: 1.8 }, 0.5)
+        .from('.hero__bars i', { scaleY: 0, stagger: 0.09, duration: 1.3, ease: 'back.out(1.3)' }, 0.5)
+        .from('.hero__h .chars__c i', { yPercent: 118, rotate: 8, stagger: 0.045, duration: 1.4 }, 0.45)
+        .from('.hero__fade', { y: 26, opacity: 0, stagger: 0.09, duration: 1.1 }, 1)
+        .from('.orbits', { opacity: 0, scale: 0.8, transformOrigin: '50% 50%', duration: 1.8 }, 0.9)
+        .from('.hero__sym', { opacity: 0, scale: 0, stagger: 0.06, duration: 1.2 }, 1.2);
 
       gsap.utils.toArray<HTMLElement>('.hero__sym i').forEach((node, idx) => {
         gsap.to(node, {
@@ -155,7 +162,7 @@ export function HeroSection({ play }: { play: boolean }) {
   }, []);
 
   return (
-    <section id="home" ref={ref} className="hero" aria-labelledby="home-title">
+    <section id="home" ref={ref} className={`hero ${play ? '' : 'is-waiting'}`} aria-labelledby="home-title">
       <div className="hero__ghost" aria-hidden="true">
         COMMERCE
       </div>

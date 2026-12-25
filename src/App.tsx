@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ComponentType } from 'react';
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { IntroCurtain, shouldShowIntro } from './components/layout/IntroCurtain';
+import { audioEngine } from './lib/audioEngine';
 import { dustState, setDustState, type DustConfig } from './lib/dustState';
 import { initLenis, scrollToTarget, ScrollTrigger, supportsWebGL2 } from './lib/motion';
 
@@ -41,11 +42,21 @@ function DustBackdrop() {
 function AppShell() {
   const location = useLocation();
   const [showIntro] = useState(() => location.pathname === '/' && shouldShowIntro());
-  const [heroPlay, setHeroPlay] = useState(true);
+  const [heroPlay, setHeroPlay] = useState(!showIntro);
+  const frontTimerRef = useRef<number | null>(null);
 
   const handleReveal = useCallback(() => {
     setHeroPlay(true);
-    setDustState({ shape: 'halo', opacity: 0.8, duration: 1.2, front: false });
+    audioEngine.setScene('hero');
+    if (frontTimerRef.current !== null) window.clearTimeout(frontTimerRef.current);
+    frontTimerRef.current = window.setTimeout(() => {
+      frontTimerRef.current = null;
+      setDustState({ front: false });
+    }, 750);
+  }, []);
+
+  useEffect(() => () => {
+    if (frontTimerRef.current !== null) window.clearTimeout(frontTimerRef.current);
   }, []);
 
   useEffect(() => initLenis(), []);

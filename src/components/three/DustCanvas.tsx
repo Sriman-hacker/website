@@ -57,7 +57,7 @@ const bookPts = (count: number) =>
     return [side * u * 2.35, lift - (r1 < 0.62 ? 0 : stack * 0.055) + rand(0.02, -0.02), -v * 1.55];
   });
 
-/** Laurel crest enclosing an academic monogram 'H' for D. Harikesavan */
+/** Laurel crest enclosing the Rupee (₹) commerce emblem, matching the reference intro */
 const emblemPts = (count: number) =>
   makePoints(count, (idx) => {
     const t = idx / count;
@@ -88,9 +88,15 @@ const emblemPts = (count: number) =>
     }
     const bar = () => rand(0.085, -0.085);
     const u = Math.random();
-    if (t < 0.75) return [-0.62 + bar(), -0.95 + u * 1.9, jit()];
-    if (t < 0.88) return [0.62 + bar(), -0.95 + u * 1.9, jit()];
-    return [-0.62 + u * 1.24, bar(), jit()];
+    if (t < 0.7) return [-0.68 + u * 1.36, 0.92 + bar(), jit()];
+    if (t < 0.78) return [-0.68 + u * 1.36, 0.44 + bar(), jit()];
+    if (t < 0.9) {
+      const a = Math.PI / 2 - u * Math.PI;
+      const rr = 0.48 + bar();
+      return [-0.02 + Math.cos(a) * rr * 1.05, 0.44 + Math.sin(a) * rr, jit()];
+    }
+    if (t < 0.93) return [-0.68 + u * 0.7, -0.04 + bar(), jit()];
+    return [-0.5 + u * 0.98 + bar(), -0.04 - u * 1.05, jit()];
   });
 
 const haloPts = (count: number, width: number) =>
