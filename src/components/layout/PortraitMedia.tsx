@@ -74,19 +74,23 @@ export function PortraitMedia({
   }
 
   return (
-    <span className={`img ${ready ? 'is-ready' : ''}`} style={{ width: '100%', height: '100%' }}>
+    <span className={`img ${ready ? 'is-ready' : ''}`} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <span className="img__bone skeleton" aria-hidden="true" />
       <img
         src={src}
         alt={alt}
-        width={1122}
-        height={1402}
+        width={variant === 'hero' ? 305 : 360}
+        height={variant === 'hero' ? 392 : 450}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : 'auto'}
         decoding="async"
         onLoad={() => setReady(true)}
         onError={() => setReady(true)}
-        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }}
+        style={
+          variant === 'hero'
+            ? { width: '94%', height: '94%', objectFit: 'contain', objectPosition: '50% 100%', filter: 'drop-shadow(0 28px 60px rgba(6,18,48,0.55))' }
+            : { width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%' }
+        }
       />
     </span>
   );

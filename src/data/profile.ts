@@ -33,9 +33,9 @@ export const PROFILE = {
    * photograph is supplied (e.g. '/img/harikesavan-hero.avif').
    * While null, an editorial portrait placeholder renders without duplicate downloads.
    */
-  heroPortraitUrl: null as string | null,
-  aboutPortraitUrl: null as string | null,
-  portraitAlt: 'Portrait placeholder for D. Harikesavan',
+  heroPortraitUrl: '/img/harikesavan-hero.webp' as string | null,
+  aboutPortraitUrl: '/img/harikesavan-about.webp' as string | null,
+  portraitAlt: 'Portrait of D. Harikesavan in a burgundy shirt',
   coreAreas: [
     'Financial Literacy & SDGs',
     'Fintech & Digital Banking',
@@ -73,13 +73,13 @@ export const PROFILE = {
  * - 11 Publications (2 Journals + 5 Conference Proceedings + 4 Edited Book Chapters)
  */
 export const STATS: StatItem[] = [
-  { value: 25, label: 'Seminars, conferences, workshops, webinars & FDPs attended' },
-  { value: 21, label: 'Research papers presented' },
-  { value: 11, label: 'Total publications (journals, proceedings & chapters)' },
-  { value: 4, label: 'International edited book chapters (ISBN)' },
-  { value: 5, label: 'Conference proceedings (ISBN)' },
-  { value: 2, label: 'Published patent applications' },
-  { value: 2, label: 'Journal articles (1 National, 1 Scopus indexed)' },
+  { value: 25, plus: true, label: 'Seminars, conferences, workshops, webinars & FDPs attended' },
+  { value: 21, plus: true, label: 'Research papers presented' },
+  { value: 11, plus: true, label: 'Total publications (journals, proceedings & chapters)' },
+  { value: 4, plus: true, label: 'International edited book chapters (ISBN)' },
+  { value: 5, plus: true, label: 'Conference proceedings (ISBN)' },
+  { value: 2, plus: true, label: 'Published patent applications' },
+  { value: 2, plus: true, label: 'Journal articles (1 National, 1 Scopus indexed)' },
 ];
 
 export const EDUCATION: EducationItem[] = [

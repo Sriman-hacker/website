@@ -138,29 +138,66 @@ export function ScrambleEyebrow({ children, className = '' }: { children: string
   );
 }
 
-export function CountUp({ value, pad = 1, plus }: { value: number; pad?: number; plus?: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const fmt = (n: number) => `${String(Math.round(n)).padStart(pad, '0')}${plus ? '+' : ''}`;
+export function CountUp({
+  value,
+  pad = 1,
+  plus,
+  delay = 0,
+  duration = 1.8,
+}: {
+  value: number;
+  pad?: number;
+  plus?: boolean;
+  delay?: number;
+  duration?: number;
+}) {
+  const numRef = useRef<HTMLSpanElement>(null);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const fmtNum = (n: number) => String(Math.round(n)).padStart(pad, '0');
+  const finalLabel = `${fmtNum(value)}${plus ? '+' : ''}`;
+
   useGSAP(
     () => {
-      if (prefersReducedMotion || !ref.current) return;
+      if (prefersReducedMotion || !numRef.current || !wrapRef.current) return;
+      const numEl = numRef.current;
+      numEl.textContent = fmtNum(0);
       const state = { v: 0 };
-      gsap.to(state, {
+      const tween = gsap.to(state, {
         v: value,
-        duration: 1.5,
+        duration,
+        delay,
         ease: 'power3.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 92%' },
-        onStart: () => {
-          if (ref.current) ref.current.textContent = fmt(0);
+        scrollTrigger: {
+          trigger: wrapRef.current,
+          start: 'top 92%',
+          once: true,
         },
         onUpdate: () => {
-          if (ref.current) ref.current.textContent = fmt(state.v);
+          numEl.textContent = fmtNum(state.v);
+        },
+        onComplete: () => {
+          numEl.textContent = fmtNum(value);
         },
       });
+      return () => {
+        tween.kill();
+      };
     },
-    { scope: ref }
+    { scope: wrapRef, dependencies: [value, pad, delay, duration] }
   );
-  return <span ref={ref}>{fmt(value)}</span>;
+
+  return (
+    <span ref={wrapRef} className="count-up" aria-label={finalLabel}>
+      <span ref={numRef} className="count-up__n" aria-hidden="true">
+        {fmtNum(value)}
+      </span>
+      {plus && (
+        <span className="count-up__plus" aria-hidden="true">
+          +
+        </span>
+      )}
+    </span>
+  );
 }
 
 interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

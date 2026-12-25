@@ -27,11 +27,12 @@ export function AboutSection() {
         scrollTrigger: { trigger: '.about__skills', start: 'top 84%' },
       });
       gsap.from('.stat', {
-        y: 60,
+        y: 70,
         opacity: 0,
-        stagger: 0.07,
+        duration: 1.1,
+        stagger: 0.08,
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.stats', start: 'top 86%' },
+        scrollTrigger: { trigger: '.stats', start: 'top 84%', once: true },
       });
     },
     { scope: ref }
@@ -78,18 +79,21 @@ export function AboutSection() {
           </div>
         </div>
 
-        <ul className="stats" aria-label="Verified academic metrics">
-          {STATS.map((stat, i) => (
-            <li key={stat.label} className={`stat stat--${i}`}>
-              <TiltCard className="stat__in">
-                <strong>
-                  <CountUp value={stat.value} plus={stat.plus} />
-                </strong>
-                <span>{stat.label}</span>
-              </TiltCard>
-            </li>
-          ))}
-        </ul>
+        <div className="stats-block">
+          <p className="stats__eyebrow">One mark for every verified record</p>
+          <ul className="stats" aria-label="Verified academic metrics">
+            {STATS.map((stat, i) => (
+              <li key={stat.label} className={`stat stat--${i}`}>
+                <TiltCard className="stat__in">
+                  <strong>
+                    <CountUp value={stat.value} plus={stat.plus} delay={i * 0.08} />
+                  </strong>
+                  <span>{stat.label}</span>
+                </TiltCard>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );
