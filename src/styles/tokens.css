@@ -1,0 +1,47 @@
+:root {
+  /* Core palette */
+  --black: #061230;
+  --navy: #0d2d78;
+  --cobalt-mid: #0a2566;
+  --cobalt-bright: #123fa6;
+  --gold: #ff923a;
+  --gold-bright: #ffa14f;
+  --gold-deep: #ff7a1a;
+  --gold-soft: #ffa85c;
+  --bronze: #be4e08;
+  --ivory: #ffffff;
+  --ink: #0b1f52;
+  --ink-soft: #4a5a80;
+  --soft: #b3c4ea;
+  --grey: #93a7d4;
+  --body-dark: #cbd8f5;
+
+  /* Data & category accents */
+  --blue: #2f7bff;
+  --sky: #7fc4ff;
+  --teal: #12b3a3;
+  --teal-deep: #0c7d72;
+  --sun: #ffc83d;
+  --coral: #ff5d6c;
+  --amber: #ff8a2b;
+
+  /* High-contrast cobalt surface overrides (Fix #7: WCAG AA on #123fa6) */
+  --cobalt-accent: #ffd09a;
+  --cobalt-soft: #dbe8ff;
+
+  /* Typography */
+  --display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --quote: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --body: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  --label: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+
+  /* Motion & layout */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --edge: clamp(20px, 6.2vw, 112px);
+
+  /* Semantic defaults (dark chapters) */
+  --fg: var(--ivory);
+  --accent: var(--gold);
+  --rule: #ff923a3d;
+  color-scheme: dark;
+}
